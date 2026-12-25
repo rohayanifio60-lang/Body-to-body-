@@ -1,0 +1,6 @@
+{
+  "name": "Body to Body massage",
+  "description": "Layanan Body to Body massage 24 Jam dengan terapis profesional untuk wilayah Jakarta Pusat, Jakarta Selatan, Jakarta Timur, Jakarta Utara, dan Jakarta Barat. Booking langsung melalui WhatsApp 081401610376.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
