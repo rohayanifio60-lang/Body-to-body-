@@ -45,10 +45,21 @@ jobs:
         run: npm run lint
 
       - name: Run unit tests
-        run: npx --yes tsx --test src/utils/whatsapp.test.ts
+        run: npx --no-install tsx --test src/utils/whatsapp.test.ts
 
       - name: Build production bundle
         run: npm run build
+
+      - name: Verify Pages build output
+        run: |
+          test -f dist/index.html
+          test -f dist/.nojekyll
+          test -f dist/CNAME
+          test -f dist/favicon.svg
+          test -f dist/manifest.webmanifest
+          test -f dist/robots.txt
+          test -f dist/sitemap.xml
+          test -f dist/404.html
 
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request'

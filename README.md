@@ -34,8 +34,12 @@ Website layanan **Body to Body massage 24 Jam** dengan tampilan modern menyerupa
 ├── .github/workflows/ci-deploy.yml   # GitHub Actions (lint, test, build & deploy GitHub Pages)
 ├── public/
 │   ├── .nojekyll                     # Nonaktifkan Jekyll di GitHub Pages
+│   ├── 404.html                      # Halaman pengalihan aman untuk GitHub Pages
 │   ├── favicon.svg                   # Ikon brand website
-│   └── manifest.webmanifest          # Metadata tampilan aplikasi standalone
+│   ├── manifest.webmanifest          # Metadata tampilan aplikasi standalone
+│   ├── robots.txt                    # Panduan crawler mesin pencari
+│   └── sitemap.xml                   # Peta situs domain utama
+├── CNAME                             # Domain kustom GitHub Pages (www.b2bmassage.my.id)
 ├── index.html                        # Entry HTML & metadata SEO bahasa Indonesia
 ├── src/
 │   ├── assets/images/                # Aset foto layanan spa
@@ -85,7 +89,7 @@ npm run dev
 npm run lint
 
 # Menjalankan unit test (WhatsApp URL, filter artikel, validasi, bebas harga)
-npx --yes tsx --test src/utils/whatsapp.test.ts
+npx --no-install tsx --test src/utils/whatsapp.test.ts
 
 # Build produksi ke folder dist/
 npm run build
@@ -98,15 +102,17 @@ npm run preview
 
 Repository ini dilengkapi workflow [`.github/workflows/ci-deploy.yml`](.github/workflows/ci-deploy.yml) yang otomatis berjalan setiap ada `push` atau `pull_request` ke branch `main`:
 
-1. Menginstal dependensi (`npm ci` bila `package-lock.json` tersedia, atau `npm install`).
+1. Menginstal dependensi (`npm ci` bila `package-lock.json` tersedia, atau `npm install --no-audit --no-fund`).
 2. Menjalankan pengecekan tipe TypeScript (`npm run lint`).
-3. Menjalankan seluruh unit test (`npx --yes tsx --test src/utils/whatsapp.test.ts`).
-4. Membangun aplikasi produksi ke folder `dist/` dengan jalur relatif (`base: './'`) agar seluruh gambar dan skrip tampil sempurna baik di domain kustom (`CNAME`) maupun subpath GitHub Pages.
-5. Men-deploy folder `dist/` langsung ke **GitHub Pages** menggunakan `actions/deploy-pages@v4`.
+3. Menjalankan seluruh unit test (`npx --no-install tsx --test src/utils/whatsapp.test.ts`).
+4. Membangun aplikasi produksi ke folder `dist/` dengan jalur relatif (`base: './'`) serta menyalin otomatis `CNAME`, `.nojekyll`, dan aset gambar ke `dist/`.
+5. Memverifikasi kelengkapan berkas produksi (`index.html`, `.nojekyll`, `CNAME`, `favicon.svg`, `manifest.webmanifest`, `robots.txt`, `sitemap.xml`, `404.html`).
+6. Men-deploy folder `dist/` langsung ke **GitHub Pages** menggunakan `actions/deploy-pages@v4`.
 
-> **Catatan penting di pengaturan GitHub**: Buka **Settings → Pages → Build and deployment → Source**, lalu pilih **GitHub Actions** agar website menampilkan hasil build Vite yang lengkap (bukan file mentah branch `main`).
+> **Catatan penting di pengaturan GitHub**: Buka **Settings → Pages → Build and deployment → Source**, lalu pilih **GitHub Actions** agar website menampilkan hasil build Vite yang lengkap (bukan file mentah branch `main`), dan pastikan DNS `www.b2bmassage.my.id` mengarah ke GitHub Pages.
 
 ## Kontak Resmi
 
+- **Website**: [https://www.b2bmassage.my.id](https://www.b2bmassage.my.id)
 - **WhatsApp 24 Jam**: [081401610376](https://wa.me/6281401610376)
 - **Wilayah Layanan**: Jakarta Pusat, Jakarta Selatan, Jakarta Timur, Jakarta Utara, Jakarta Barat
