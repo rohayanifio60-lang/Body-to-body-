@@ -1,6 +1,6 @@
 import type { RegionArticle, ServiceItem } from '../types';
 
-export const HERO_IMAGE = '/src/assets/images/hero_jakarta_spa_1798235031969.jpg';
+export const HERO_IMAGE = './src/assets/images/hero_jakarta_spa_1798235031969.jpg';
 
 export const SERVICES: ServiceItem[] = [
   {
@@ -21,7 +21,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     suitableFor: 'Pekerja kantoran, pelancong bisnis, dan siapa pun yang membutuhkan relaksasi menyeluruh',
     availability: 'Tersedia 24 Jam',
-    image: '/src/assets/images/service_body_massage_1798235033444.jpg',
+    image: './src/assets/images/service_body_massage_1798235033444.jpg',
     imageAlt: 'Minyak pijat botani, batu hangat, dan handuk gulung bersih untuk layanan Body massage',
   },
   {
@@ -42,7 +42,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     suitableFor: 'Pelanggan yang menginginkan relaksasi otot sekaligus perawatan kesegaran kulit',
     availability: 'Tersedia 24 Jam',
-    image: '/src/assets/images/service_body_scrub_1798235033394.jpg',
+    image: './src/assets/images/service_body_scrub_1798235033394.jpg',
     imageAlt: 'Mangkuk keramik lulur botani dan garam laut alami dengan daun pandan untuk layanan Body massage Scrub',
   },
   {
@@ -63,7 +63,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     suitableFor: 'Profesional dengan jadwal padat yang membutuhkan pemulihan kebugaran menyeluruh',
     availability: 'Tersedia 24 Jam',
-    image: '/src/assets/images/service_vitality_1798235033341.jpg',
+    image: './src/assets/images/service_vitality_1798235033341.jpg',
     imageAlt: 'Minyak esensial serai, jahe hangat, dan alat kayu refleksi untuk layanan massage vitality',
   },
   {
@@ -84,7 +84,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     suitableFor: 'Pelanggan yang mengutamakan kenyamanan privat dan fleksibilitas jadwal 24 jam',
     availability: 'Tersedia 24 Jam',
-    image: '/src/assets/images/service_body_to_body_1798235034420.jpg',
+    image: './src/assets/images/service_body_to_body_1798235034420.jpg',
     imageAlt: 'Ruang spa privat tenang dengan ranjang berlinen putih bersih untuk layanan Massage body to body',
   },
 ];
@@ -144,7 +144,7 @@ export const REGION_ARTICLES: RegionArticle[] = [
     shortCode: 'JT',
     title: 'Massage Jakarta Timur 24 Jam Praktis Langsung ke Lokasi Anda',
     excerpt:
-      'Solusi relaksasi profesional untuk area Rawamangun, Cakung, Kelapa Dua, Jatinegara, Duren Sawit, dan Cibubur.',
+      'Solusi relaksasi profesional untuk area Rawamangun, Cakung, Pulo Gadung, Jatinegara, Duren Sawit, dan Cibubur.',
     readTime: '3 menit baca',
     neighborhoods: ['Rawamangun', 'Duren Sawit', 'Jatinegara', 'Cakung', 'Pasar Rebo', 'Cibubur'],
     serviceFocus: 'Body massage & massage vitality',

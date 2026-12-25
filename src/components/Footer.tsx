@@ -61,6 +61,15 @@ export function Footer({ onNavigate }: FooterProps) {
                   Artikel
                 </button>
               </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('booking')}
+                  className="hover:text-[#1B4332]"
+                >
+                  Booking WhatsApp
+                </button>
+              </li>
             </ul>
           </div>
 

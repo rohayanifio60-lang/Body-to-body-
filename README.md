@@ -31,9 +31,14 @@ Website layanan **Body to Body massage 24 Jam** dengan tampilan modern menyerupa
 
 ```text
 .
-├── .github/workflows/ci-deploy.yml   # GitHub Actions (lint, unit test, build)
+├── .github/workflows/ci-deploy.yml   # GitHub Actions (lint, test, build & deploy GitHub Pages)
+├── public/
+│   ├── .nojekyll                     # Nonaktifkan Jekyll di GitHub Pages
+│   ├── favicon.svg                   # Ikon brand website
+│   └── manifest.webmanifest          # Metadata tampilan aplikasi standalone
 ├── index.html                        # Entry HTML & metadata SEO bahasa Indonesia
 ├── src/
+│   ├── assets/images/                # Aset foto layanan spa
 │   ├── components/
 │   │   ├── ArticleReaderSheet.tsx    # Pembaca artikel wilayah Jakarta
 │   │   ├── BookingSection.tsx        # Formulir pembuat pesan WhatsApp
@@ -89,15 +94,17 @@ npm run build
 npm run preview
 ```
 
-## Integrasi GitHub Actions
+## Deploy Otomatis ke GitHub Pages
 
 Repository ini dilengkapi workflow [`.github/workflows/ci-deploy.yml`](.github/workflows/ci-deploy.yml) yang otomatis berjalan setiap ada `push` atau `pull_request` ke branch `main`:
 
-1. Menjalankan `npm install` (atau `npm ci` bila `package-lock.json` tersedia).
+1. Menginstal dependensi (`npm ci` bila `package-lock.json` tersedia, atau `npm install`).
 2. Menjalankan pengecekan tipe TypeScript (`npm run lint`).
 3. Menjalankan seluruh unit test (`npx --yes tsx --test src/utils/whatsapp.test.ts`).
-4. Membangun aplikasi produksi (`npm run build`).
-5. Menyimpan hasil folder `dist/` sebagai artifact siap deploy.
+4. Membangun aplikasi produksi ke folder `dist/` dengan jalur relatif (`base: './'`) agar seluruh gambar dan skrip tampil sempurna baik di domain kustom (`CNAME`) maupun subpath GitHub Pages.
+5. Men-deploy folder `dist/` langsung ke **GitHub Pages** menggunakan `actions/deploy-pages@v4`.
+
+> **Catatan penting di pengaturan GitHub**: Buka **Settings → Pages → Build and deployment → Source**, lalu pilih **GitHub Actions** agar website menampilkan hasil build Vite yang lengkap (bukan file mentah branch `main`).
 
 ## Kontak Resmi
 
